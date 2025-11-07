@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>API Data</title>
+    </head>
+    <body>
+        <h1>API Results</h1>
+        <p>Total Count: {{ .Count }}</p>
+        <p>Page {{ .CurrentPage }} of {{ .Pages }}</p>
+
+        <table border="1" cellpadding="5" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Ticker</th>
+                    <th>Name</th>
+                    <th>Mentions</th>
+                    <th>Upvotes</th>
+                    <th>Rank 24h Ago</th>
+                    <th>Mentions 24h Ago</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ range .Results }}
+                <tr>
+                    <td>{{ .Rank }}</td>
+                    <td>{{ .Ticker }}</td>
+                    <td>{{ .Name }}</td>
+                    <td>{{ .Mentions }}</td>
+                    <td>{{ .Upvotes }}</td>
+                    <td>{{ .Rank24hAgo }}</td>
+                    <td>{{ .Mentions24hAgo }}</td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </body>
+</html>
