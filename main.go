@@ -28,6 +28,7 @@ func main() {
 	router := gin.Default()
 	router.LoadHTMLGlob("templates/*")
 
+	// Initialize Gin router
 	router.GET("/", func(c *gin.Context) {
 		resp, err := http.Get("https://apewisdom.io/api/v1.0/filter/all-stocks")
 		if err != nil {
